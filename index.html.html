@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>TIGER PREDICTOR 4.0 – BLUE EDITION</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Share+Tech+Mono&family=Inter:wght@400;500;600&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* === PERFORMANCE OPTIMIZED STYLES – BLUE THEME === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-primary: #0a0f1a;
+            --bg-secondary: #001122;
+            --neon-blue: #00aaff;
+            --neon-blue-dim: rgba(0, 170, 255, 0.2);
+            --neon-red: #ff3333;
+            --neon-cyan: #00ffff;
+            --neon-bright: #33ccff;
+            --text-primary: #ffffff;
+            --text-secondary: #aaccff;
+            --text-muted: #557799;
+            --font-display: 'Orbitron', sans-serif;
+            --font-mono: 'Share Tech Mono', monospace;
+            --font-body: 'Rajdhani', sans-serif;
+            --safe-area-top: env(safe-area-inset-top);
+            --safe-area-bottom: env(safe-area-inset-bottom);
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: fixed;
+            background: #000;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: var(--font-body);
+            color: var(--text-primary);
+        }
+
+        /* Lightweight scanline (disabled on mobile) */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(0deg, rgba(0,170,255,0.03) 0px, rgba(0,170,255,0.03) 2px, transparent 2px, transparent 4px);
+            pointer-events: none;
+            z-index: 9999;
+            animation: scan 8s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 20px; }
+        }
+
+        #app-wrapper {
+            width: 100%;
+            max-width: 428px;
+            height: 100vh;
+            height: -webkit-fill-available;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 50px var(--neon-blue-dim), 0 0 100px rgba(0,170,255,0.2);
+            border: 1px solid rgba(0,170,255,0.3);
+            margin: 0 auto;
+        }
+
+        .app-content {
+            flex: 1;
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+            padding-bottom: var(--safe-area-bottom);
+        }
+
+        .app-content::-webkit-scrollbar {
+            width: 4px;
+            background: transparent;
+        }
+
+        .app-content::-webkit-scrollbar-thumb {
+            background: var(--neon-blue);
+            border-radius: 4px;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            padding: 20px 16px;
+            min-height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: transparent;
+            animation: screenReveal 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes screenReveal {
+            0% { opacity: 0; transform: scale(0.95) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* ===== BACKGROUND ===== */
+        #screen-home, #screen-admin {
+            position: relative;
+            background: radial-gradient(circle at 20% 30%, rgba(0,170,255,0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(51,204,255,0.15) 0%, transparent 50%),
+                        linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+        }
+
+        #screen-home::before, #screen-admin::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(45deg, 
+                rgba(0,170,255,0.03) 0px, 
+                rgba(0,170,255,0.03) 20px,
+                transparent 20px, 
+                transparent 40px);
+            animation: moveStripes 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes moveStripes {
+            0% { background-position: 0 0; }
+            100% { background-position: 80px 80px; }
+        }
+
+        /* ===== LOGO ===== */
+        .logo-container-ultimate {
+            margin: 20px auto;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--neon-blue);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 50px var(--neon-blue), inset 0 0 30px var(--neon-blue);
+            position: relative;
+            z-index: 2;
+            background: radial-gradient(circle, rgba(0,170,255,0.3) 0%, transparent 70%);
+            animation: logoFloat 4s infinite ease-in-out;
+            will-change: transform;
+        }
+
+        .logo-container-ultimate::before {
+            content: '';
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 2px dashed var(--neon-cyan);
+            animation: spinReverse 10s infinite linear;
+        }
+
+        .logo-container-ultimate img {
+            width: 90%;
+            height: 90%;
+            object-fit: cover;
+            border-radius: 50%;
+            z-index: 3;
+            filter: drop-shadow(0 0 20px var(--neon-blue));
+        }
+
+        @keyframes spinReverse { 100% { transform: rotate(-360deg); } }
+        @keyframes logoFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+        /* ===== SQUARE LOGO CONTAINERS ===== */
+        .target-logo-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px;
+            border: 3px solid var(--neon-blue);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 40px var(--neon-blue);
+            background: radial-gradient(circle, rgba(0,170,255,0.3) 0%, transparent 70%);
+            overflow: hidden;
+            border-radius: 0; /* square */
+        }
+
+        .target-logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .game-logo {
+            width: 90px;
+            height: 90px;
+            background: rgba(0,0,0,0.6);
+            border: 3px solid var(--neon-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px var(--neon-blue), inset 0 0 10px var(--neon-blue-dim);
+            overflow: hidden;
+            border-radius: 0; /* square */
+        }
+
+        .game-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        .version-tag {
+            color: var(--neon-cyan);
+            font-family: var(--font-display);
+            font-size: 14px;
+            letter-spacing: 5px;
+            margin-bottom: 8px;
+            text-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        .main-title {
+            font-family: var(--font-display);
+            color: var(--neon-blue);
+            font-size: 42px;
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px var(--neon-blue), 0 0 40px var(--neon-bright);
+            font-weight: 900;
+            line-height: 1.1;
+            position: relative;
+        }
+
+        .main-title::before,
+        .main-title::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+
+        .main-title::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--neon-red);
+            animation: glitchBefore 2s infinite linear alternate-reverse;
+        }
+
+        .main-title::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--neon-cyan);
+            animation: glitchAfter 3s infinite linear alternate-reverse;
+        }
+
+        .subtitle {
+            font-family: var(--font-display);
+            color: var(--neon-bright);
+            font-size: 48px;
+            margin-top: -10px;
+            text-shadow: 0 0 20px var(--neon-bright), 0 0 40px var(--neon-blue);
+            font-weight: 900;
+        }
+
+        @keyframes glitchBefore {
+            0% { clip: rect(20px, 9999px, 80px, 0); }
+            20% { clip: rect(40px, 9999px, 60px, 0); }
+            40% { clip: rect(10px, 9999px, 90px, 0); }
+            60% { clip: rect(70px, 9999px, 30px, 0); }
+            80% { clip: rect(50px, 9999px, 50px, 0); }
+            100% { clip: rect(30px, 9999px, 70px, 0); }
+        }
+
+        @keyframes glitchAfter {
+            0% { clip: rect(65px, 9999px, 35px, 0); }
+            20% { clip: rect(15px, 9999px, 85px, 0); }
+            40% { clip: rect(95px, 9999px, 5px, 0); }
+            60% { clip: rect(55px, 9999px, 45px, 0); }
+            80% { clip: rect(25px, 9999px, 75px, 0); }
+            100% { clip: rect(85px, 9999px, 15px, 0); }
+        }
+
+        .system-online {
+            font-family: var(--font-mono);
+            color: var(--neon-cyan);
+            font-size: 12px;
+            margin: 15px auto;
+            letter-spacing: 2px;
+            animation: pulseExtreme 2s infinite;
+            padding: 8px 16px;
+            border: 1px solid rgba(0,170,255,0.3);
+            border-radius: 30px;
+            background: rgba(0,170,255,0.1);
+        }
+
+        @keyframes pulseExtreme {
+            0% { opacity: 0.7; box-shadow: 0 0 10px rgba(0,170,255,0.3); }
+            50% { opacity: 1; box-shadow: 0 0 40px var(--neon-cyan), 0 0 80px var(--neon-blue); }
+            100% { opacity: 0.7; box-shadow: 0 0 10px rgba(0,170,255,0.3); }
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            background: rgba(0,170,255,0.1);
+            color: var(--neon-blue);
+            border: 2px solid var(--neon-blue);
+            padding: 18px 20px;
+            width: 100%;
+            text-transform: uppercase;
+            font-family: var(--font-display);
+            font-weight: 700;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 12px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            outline: none;
+            position: relative;
+            overflow: hidden;
+            font-size: 16px;
+            min-height: 56px;
+            box-shadow: 0 0 20px var(--neon-blue-dim);
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+            background: var(--neon-blue-dim);
+        }
+
+        .btn.solid {
+            background: var(--neon-blue);
+            color: #000;
+            font-weight: 800;
+            box-shadow: 0 0 30px var(--neon-blue);
+        }
+
+        .btn.dark {
+            border-color: #336699;
+            color: #aaccff;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .btn.dark:active {
+            border-color: var(--neon-blue);
+            color: var(--neon-blue);
+            background: rgba(0,170,255,0.1);
+        }
+
+        /* ===== INPUTS ===== */
+        .key-input, .admin-input {
+            width: 100%;
+            background: rgba(0,0,0,0.8);
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 18px 16px;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 16px;
+            margin: 10px 0;
+            outline: none;
+            border-radius: 16px;
+            box-shadow: inset 0 0 20px var(--neon-blue-dim), 0 0 20px var(--neon-blue-dim);
+            transition: all 0.3s;
+        }
+
+        .key-input:focus, .admin-input:focus {
+            border-color: var(--neon-bright);
+            box-shadow: inset 0 0 40px var(--neon-bright), 0 0 40px var(--neon-bright);
+            transform: scale(1.02);
+        }
+
+        /* ===== VERIFICATION SCREEN ===== */
+        .back-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--neon-blue);
+            font-family: var(--font-display);
+            font-size: 16px;
+            cursor: pointer;
+            padding: 12px 0;
+            min-height: 44px;
+        }
+
+        .back-header i {
+            margin-right: 10px;
+            font-size: 20px;
+            transition: transform 0.2s;
+        }
+
+        .back-header:active i {
+            transform: translateX(-5px);
+        }
+
+        .verification-title {
+            font-family: var(--font-display);
+            color: var(--neon-red);
+            font-size: 32px;
+            letter-spacing: 4px;
+            margin-bottom: 5px;
+            text-shadow: 0 0 20px var(--neon-red);
+        }
+
+        .verification-subtitle {
+            font-family: var(--font-display);
+            color: var(--neon-red);
+            font-size: 28px;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px var(--neon-red);
+        }
+
+        /* ===== DASHBOARD HEADER ===== */
+        .dashboard-header {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #224466;
+            padding-bottom: 10px;
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-display);
+            font-size: 18px;
+            color: var(--neon-blue);
+        }
+        .header-top .username {
+            font-weight: 700;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+        .logout-btn {
+            background: #112233;
+            border: 2px solid var(--neon-red);
+            color: var(--neon-red);
+            padding: 6px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.2s;
+            min-height: 40px;
+        }
+        .logout-btn:active {
+            background: #113344;
+            transform: scale(0.96);
+        }
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            font-family: var(--font-mono);
+        }
+        .header-info .owner {
+            color: var(--neon-cyan);
+        }
+        .header-info .secure {
+            color: var(--neon-blue);
+            animation: pulseExtreme 2s infinite;
+        }
+
+        /* ===== PROTOCOLS BOX ===== */
+        .protocols-box {
+            border: 2px dashed var(--neon-blue);
+            padding: 18px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            background: rgba(0,170,255,0.05);
+            backdrop-filter: blur(5px);
+        }
+
+        .protocol-item {
+            display: flex;
+            align-items: flex-start;
+            margin-top: 12px;
+            font-size: 13px;
+            color: #ccc;
+            line-height: 1.5;
+            padding: 6px;
+        }
+
+        .protocol-num {
+            background: var(--neon-blue);
+            color: #000;
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin-right: 14px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        /* ===== GAME CARDS ===== */
+        .game-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-bottom: 20px;
+        }
+
+        .game-card {
+            border: 2px solid var(--neon-blue);
+            border-radius: 24px;
+            overflow: hidden;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px var(--neon-blue-dim);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+        }
+
+        .game-card:active {
+            transform: scale(0.98);
+            box-shadow: 0 0 40px var(--neon-blue);
+        }
+
+        .game-card-header {
+            position: relative;
+            padding: 30px 16px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-family: var(--font-display);
+            color: white;
+            background: linear-gradient(135deg, #1a2a3a, #2a3a4a);
+            min-height: 160px;
+        }
+
+        .game-name {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-align: center;
+            background: rgba(0,0,0,0.6);
+            padding: 4px 16px;
+            border-radius: 30px;
+            backdrop-filter: blur(4px);
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .hot-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0,0,0,0.8);
+            color: #ffaa00;
+            border: 2px solid #ffaa00;
+            padding: 4px 12px;
+            font-size: 11px;
+            border-radius: 30px;
+            font-weight: 800;
+            box-shadow: 0 0 20px #ffaa00;
+            animation: hotPulse 1s infinite;
+            z-index: 2;
+        }
+
+        @keyframes hotPulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.9; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .game-card-actions {
+            display: flex;
+            background: rgba(0,0,0,0.9);
+            border-top: 2px solid var(--neon-blue);
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 16px;
+            background: transparent;
+            border: none;
+            color: #ccc;
+            font-family: var(--font-display);
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 700;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .action-btn:active {
+            background: var(--neon-blue-dim);
+            color: var(--neon-blue);
+            transform: scale(0.96);
+        }
+
+        .action-btn:first-child {
+            border-right: 2px solid var(--neon-blue);
+        }
+
+        /* ===== TARGET SCREEN ===== */
+        .target-title {
+            font-family: var(--font-display);
+            font-size: 24px;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .target-title span {
+            color: var(--neon-blue);
+            font-size: 32px;
+            display: block;
+        }
+
+        .mode-buttons {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .mode-btn {
+            flex: 1;
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 16px;
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-transform: uppercase;
+        }
+
+        .mode-btn:active {
+            background: var(--neon-blue-dim);
+            transform: scale(0.96);
+        }
+
+        .info-cards {
+            margin-top: 30px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 2px dashed #224466;
+            font-size: 16px;
+        }
+
+        .info-label {
+            color: #aaa;
+        }
+
+        .info-value {
+            color: var(--neon-blue);
+            font-weight: 700;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        /* ===== PREDICTION SCREEN ===== */
+        .prediction-header {
+            font-family: var(--font-display);
+            color: var(--neon-blue);
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .info-box {
+            border: 2px solid var(--neon-blue);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 15px var(--neon-blue-dim);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .info-box:active {
+            transform: scale(1.02);
+        }
+
+        .info-box .label {
+            font-family: var(--font-display);
+            color: #aaa;
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .info-box .value {
+            font-family: var(--font-mono);
+            font-size: 32px;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-bright);
+            word-break: break-all;
+        }
+
+        .info-box .value.large {
+            font-size: 48px;
+        }
+
+        .info-box .value.period {
+            font-size: 20px;
+        }
+
+        .result-box {
+            border: 2px solid var(--neon-blue);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 15px var(--neon-blue-dim);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .result-box:active {
+            transform: scale(1.02);
+        }
+
+        .result-box .label {
+            font-family: var(--font-display);
+            color: #aaa;
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .result-box .result-text {
+            font-family: var(--font-display);
+            font-size: 48px;
+            color: #fff;
+            font-weight: 700;
+            text-shadow: 0 0 20px currentColor;
+            margin-bottom: 5px;
+        }
+
+        .result-box .result-subtext {
+            font-family: var(--font-display);
+            font-size: 18px;
+            color: #aaa;
+            letter-spacing: 2px;
+        }
+
+        .waiting-text {
+            text-align: center;
+            font-family: var(--font-display);
+            font-size: 18px;
+            color: var(--neon-cyan);
+            margin: 20px 0;
+            padding: 12px;
+            border: 2px solid var(--neon-cyan);
+            border-radius: 16px;
+            background: rgba(0,170,255,0.1);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: pulseExtreme 2s infinite;
+        }
+
+        /* ===== TOAST NOTIFICATION ===== */
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            max-width: 380px;
+            margin: 0 auto;
+            background: rgba(0,0,0,0.9);
+            border: 2px solid var(--neon-blue);
+            color: #fff;
+            padding: 14px 20px;
+            border-radius: 40px;
+            font-family: var(--font-display);
+            font-size: 14px;
+            text-align: center;
+            box-shadow: 0 0 30px var(--neon-blue);
+            z-index: 10000;
+            display: none;
+            backdrop-filter: blur(10px);
+            animation: toastSlide 0.3s ease;
+        }
+        @keyframes toastSlide {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* ===== ADMIN PANEL ===== */
+        .admin-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .admin-tab {
+            flex: 1;
+            min-width: 60px;
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 10px 2px;
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .admin-tab.active {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: rgba(0,170,255,0.1);
+            border: 2px solid var(--neon-blue);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        .key-filters {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .key-filters select, .key-filters input {
+            background: #000;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 10px;
+            border-radius: 12px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            flex: 1;
+        }
+
+        .key-list {
+            background: rgba(0,0,0,0.7);
+            border: 2px solid var(--neon-blue);
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 16px;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .key-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5px;
+            border-bottom: 2px dashed #224466;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .key-info {
+            flex: 2;
+            min-width: 150px;
+        }
+
+        .key-value {
+            color: var(--neon-blue);
+            word-break: break-all;
+            font-size: 13px;
+        }
+
+        .key-expiry {
+            font-size: 9px;
+            color: #aaa;
+        }
+
+        .key-expiry.expired {
+            color: var(--neon-red);
+        }
+
+        .key-status {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 12px;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .key-status.available {
+            background: rgba(0,170,255,0.2);
+            color: #0af;
+            border: 1px solid #0af;
+        }
+
+        .key-status.expired {
+            background: rgba(255,0,0,0.2);
+            color: var(--neon-red);
+            border: 1px solid var(--neon-red);
+        }
+
+        .key-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .key-action-btn {
+            background: transparent;
+            border: 1px solid var(--neon-red);
+            color: var(--neon-red);
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .key-action-btn.copy {
+            border-color: var(--neon-blue);
+            color: var(--neon-blue);
+        }
+
+        .key-action-btn:active {
+            background: rgba(255,0,0,0.2);
+        }
+
+        .generate-key-area {
+            display: flex;
+            gap: 8px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .generate-key-area select, .generate-key-area input {
+            background: #000;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 10px;
+            border-radius: 12px;
+            font-family: var(--font-mono);
+            flex: 1;
+            min-width: 80px;
+        }
+
+        .generate-key-area button {
+            background: var(--neon-blue);
+            border: none;
+            color: #000;
+            font-weight: 800;
+            padding: 10px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: var(--font-display);
+            font-size: 14px;
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .reset-keys {
+            background: #aa3300 !important;
+            color: white !important;
+            box-shadow: 0 0 15px #ff6600 !important;
+        }
+
+        .export-import {
+            display: flex;
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        .export-import button {
+            flex: 1;
+            background: #1a2a3a;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .log-item, .user-item {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--neon-blue-dim);
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 6px;
+            font-size: 11px;
+        }
+
+        .log-item span, .user-item span {
+            color: var(--neon-cyan);
+        }
+
+        /* ===== ADMIN BROADCAST ===== */
+        .broadcast-area {
+            border: 2px solid var(--neon-blue);
+            border-radius: 16px;
+            padding: 16px;
+            margin: 20px 0;
+        }
+        .broadcast-area textarea {
+            width: 100%;
+            background: #000;
+            border: 2px solid var(--neon-blue);
+            color: #fff;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-family: var(--font-body);
+        }
+        .broadcast-area button {
+            background: var(--neon-blue);
+            border: none;
+            color: #000;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        /* ===== FOOTER ===== */
+        .dashboard-footer {
+            margin-top: 30px;
+            padding: 15px 0;
+            border-top: 2px solid #224466;
+            text-align: center;
+            font-size: 11px;
+            color: #aaa;
+            line-height: 1.6;
+        }
+        .dashboard-footer .highlight {
+            color: var(--neon-cyan);
+            font-weight: 600;
+        }
+        .dashboard-footer .small {
+            font-size: 10px;
+            color: #557799;
+        }
+
+        /* ===== LOGOUT SCREEN ===== */
+        .logout-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100%;
+            background: linear-gradient(135deg, #0a0f1a, #001122);
+            position: relative;
+        }
+
+        .logout-title {
+            font-family: var(--font-display);
+            color: var(--neon-blue);
+            font-size: 42px;
+            font-weight: 900;
+            text-shadow: 0 0 40px var(--neon-blue), 0 0 80px var(--neon-bright);
+            margin-bottom: 10px;
+            z-index: 2;
+        }
+
+        .logout-subtitle {
+            font-family: var(--font-display);
+            color: var(--neon-bright);
+            font-size: 26px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 30px var(--neon-bright);
+            z-index: 2;
+        }
+
+        .logout-message {
+            font-family: var(--font-mono);
+            color: #aaccff;
+            font-size: 14px;
+            text-align: center;
+            line-height: 1.7;
+            max-width: 280px;
+            padding: 25px;
+            border: 2px solid rgba(0,170,255,0.4);
+            border-radius: 24px;
+            background: rgba(0,0,0,0.4);
+            z-index: 2;
+        }
+
+        .logout-tiger-stripe {
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-cyan), var(--neon-blue), transparent);
+            margin: 25px 0;
+            z-index: 2;
+        }
+
+        /* ===== MODAL ===== */
+        .dialog-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.97);
+            backdrop-filter: blur(15px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .dialog-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .dialog-box {
+            background: linear-gradient(135deg, #0a0f1a, #001122);
+            border: 3px solid var(--neon-red);
+            padding: 30px;
+            border-radius: 30px;
+            width: 85%;
+            max-width: 320px;
+            text-align: center;
+            box-shadow: 0 0 80px rgba(255,0,0,0.5);
+            animation: modalPop 0.4s;
+        }
+        .dialog-box h3 {
+            color: var(--neon-red);
+            font-family: var(--font-display);
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        .dialog-box p {
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 25px;
+            font-family: var(--font-mono);
+        }
+        .dialog-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        .dialog-btn {
+            flex: 1;
+            padding: 14px;
+            border: 2px solid;
+            font-family: var(--font-display);
+            font-weight: 700;
+            cursor: pointer;
+            background: transparent;
+            border-radius: 16px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .dialog-btn.retry {
+            border-color: var(--neon-blue);
+            color: var(--neon-blue);
+        }
+        .dialog-btn.retry:active {
+            background: var(--neon-blue-dim);
+            transform: scale(0.95);
+        }
+        .dialog-btn.support {
+            border-color: var(--neon-red);
+            color: var(--neon-red);
+        }
+        .dialog-btn.support:active {
+            background: rgba(255,0,0,0.2);
+            transform: scale(0.95);
+        }
+        @keyframes modalPop {
+            0% { transform: scale(0.7) rotate(-5deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+
+        /* ===== MOBILE PERFORMANCE OVERRIDES ===== */
+        @media (max-width: 480px) {
+            body::after {
+                animation: none;
+                background: rgba(0,170,255,0.02);
+            }
+            #app-wrapper {
+                animation: none;
+                box-shadow: 0 0 30px var(--neon-blue-dim);
+            }
+            .logo-container-ultimate,
+            .logo-container-ultimate::before,
+            .logo-container-ultimate img {
+                animation: none;
+                transform: none;
+            }
+            .game-card:active {
+                transform: scale(0.98);
+            }
+            .info-box:active,
+            .result-box:active {
+                transform: none;
+            }
+            .btn,
+            .protocols-box,
+            .game-card,
+            .info-box,
+            .result-box,
+            .logout-message,
+            .system-online {
+                backdrop-filter: none;
+                background: rgba(0,0,0,0.95);
+            }
+            .pulseExtreme {
+                animation: none;
+            }
+            .main-title, .subtitle {
+                text-shadow: 0 0 10px var(--neon-blue);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="app-wrapper">
+    <div class="app-content">
+        
+        <!-- SCREEN 1: HOME -->
+        <div id="screen-home" class="screen active">
+            <div class="logo-container-ultimate">
+                <img src="010451ed-4f13-4a24-8558-53ef4bb714be.png" alt="Tiger Logo" loading="lazy">
+            </div>
+            <div class="text-center" style="margin-bottom:20px; text-align: center;">
+                <div class="version-tag">ULTIMATE 4.0 BLUE</div>
+                <h1 class="main-title" data-text="TIGER PREDICTOR">TIGER PREDICTOR</h1>
+                <h2 class="subtitle">4.0</h2>
+                <div class="info-text" style="text-align: center;">ALL GAMES CONNECTED<br>DIRECT API SERVER</div>
+            </div>
+            <div class="system-online">⚡ SYSTEM ONLINE ⚡</div>
+            <div class="mt-auto">
+                <button class="btn solid" onclick="showScreen('screen-verify')">ACTIVATE</button>
+                <button class="btn dark" onclick="window.open('https://t.me/+jd3qOk2QDJU1MjY1', '_blank')">JOIN CHANNEL</button>
+            </div>
+            <div class="footer-note text-center">TIGER PREDICTOR v4.0.0</div>
+        </div>
+
+        <!-- SCREEN 2: VERIFICATION -->
+        <div id="screen-verify" class="screen">
+            <div class="back-header" onclick="showScreen('screen-home')"><i class="fas fa-arrow-left"></i> BACK</div>
+            <div style="width:90px; height:90px; border:3px solid var(--neon-blue); border-radius:50%; display:flex; justify-content:center; align-items:center; margin:0 auto 25px; background:radial-gradient(circle, rgba(0,170,255,0.3) 0%, transparent 70%);">
+                <i class="fas fa-lock" style="font-size:45px; color:var(--neon-blue);"></i>
+            </div>
+            <div class="verification-title">ACCESS</div>
+            <div class="verification-subtitle">VERIFICATION</div>
+            <p class="text-center" style="color:var(--text-secondary); font-size:13px; margin-bottom:20px;">Enter your authorization key</p>
+            <input type="text" id="auth-key" class="key-input" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" maxlength="24">
+            <button class="btn solid" id="validate-btn" onclick="validateKey()">VALIDATE KEY</button>
+            <div class="text-center" style="margin:15px 0; color:var(--text-muted);">OR</div>
+            <button class="btn dark" onclick="window.open('https://t.me/AnishTrader1', '_blank')">CONTACT FOR KEY</button>
+            <div class="text-center mt-auto" style="padding:15px 0 10px; color:var(--text-muted); font-size:11px;">
+                <i class="fas fa-shield-alt" style="color:var(--neon-blue); margin-right:5px;"></i> 256-BIT ENCRYPTED
+            </div>
+        </div>
+
+        <!-- SCREEN 3: DASHBOARD (game cards) -->
+        <div id="screen-dashboard" class="screen">
+            <div class="dashboard-header">
+                <div class="header-top">
+                    <span class="username" id="user-name">Anish</span>
+                    <button class="logout-btn" onclick="logout()">LOGOUT</button>
+                </div>
+                <div class="header-info">
+                    <span class="owner">Real OG Owner: @AnishTrader1</span>
+                    <span class="secure">SECURE CONNECTION ENABLED</span>
+                </div>
+            </div>
+
+            <h2 style="font-family:var(--font-display); text-align:center; font-size:28px; color:#fff; text-shadow:0 0 15px var(--neon-blue);">WINGO TRADING</h2>
+            <p style="text-align:center; color:var(--text-secondary); font-size:11px; margin-bottom:20px;">SELECT YOUR NODE AND SYNC DURATION</p>
+
+            <div class="protocols-box">
+                <h3 style="font-family:var(--font-display); text-align:center; border-bottom:2px solid #224466; padding-bottom:12px; color:#ddd;">
+                    <i class="fas fa-cog" style="color:var(--neon-blue);"></i> SYSTEM PROTOCOLS
+                </h3>
+                <div class="protocol-item"><div class="protocol-num">1</div><div>We do not request game deposits or promote external gambling sites.</div></div>
+                <div class="protocol-item"><div class="protocol-num">2</div><div>Versions 2.0 & 3.0 are deprecated.<br>Anyone selling them is a <span style="color:var(--neon-red);">SCAM</span>.</div></div>
+                <div class="protocol-item"><div class="protocol-num">3</div><div>Verify Authenticity. Buy ONLY from:<br><span style="color:var(--neon-blue);">@AnishTrader1</span></div></div>
+            </div>
+
+            <h3 style="font-family:var(--font-display); text-align:center; color:var(--neon-blue); margin:15px 0;">SELECT YOUR GAME ➡</h3>
+            
+            <!-- GAME CARDS with data-game attribute (empty src) -->
+            <div class="game-list">
+                <div class="game-card">
+                    <div class="game-card-header">
+                        <div class="game-logo"><img data-game="55 CLUB" src="" alt="55 Club" loading="lazy"></div>
+                        <div class="game-name">55 CLUB</div>
+                        <span class="hot-tag">🔥 HOT</span>
+                    </div>
+                    <div class="game-card-actions">
+                        <button class="action-btn" onclick="openGame('55 CLUB',60)">1MIN</button>
+                        <button class="action-btn" onclick="openGame('55 CLUB',30)">30SEC</button>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-card-header">
+                        <div class="game-logo"><img data-game="TIRNGA" src="" alt="TIRNGA" loading="lazy"></div>
+                        <div class="game-name">TIRNGA</div>
+                    </div>
+                    <div class="game-card-actions">
+                        <button class="action-btn" onclick="openGame('TC LOTTERY',60)">1MIN</button>
+                        <button class="action-btn" onclick="openGame('TC LOTTERY',30)">30SEC</button>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-card-header">
+                        <div class="game-logo"><img data-game="JALWA GAME" src="" alt="Jalwa Game" loading="lazy"></div>
+                        <div class="game-name">JALWA GAME</div>
+                    </div>
+                    <div class="game-card-actions">
+                        <button class="action-btn" onclick="openGame('JALWA GAME',60)">1MIN</button>
+                        <button class="action-btn" onclick="openGame('JALWA GAME',30)">30SEC</button>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-card-header">
+                        <div class="game-logo"><img data-game="91 CLUB" src="" alt="91 Club" loading="lazy"></div>
+                        <div class="game-name">91 CLUB</div>
+                    </div>
+                    <div class="game-card-actions">
+                        <button class="action-btn" onclick="openGame('91 CLUB',60)">1MIN</button>
+                        <button class="action-btn" onclick="openGame('91 CLUB',30)">30SEC</button>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-card-header">
+                        <div class="game-logo"><img data-game="82 LOTTERY" src="" alt="82 Lottery" loading="lazy"></div>
+                        <div class="game-name">82 LOTTERY</div>
+                    </div>
+                    <div class="game-card-actions">
+                        <button class="action-btn" onclick="openGame('82 LOTTERY',60)">1MIN</button>
+                        <button class="action-btn" onclick="openGame('82 LOTTERY',30)">30SEC</button>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-card-header">
+                        <div class="game-logo"><img data-game="BIG DADDY" src="" alt="Big Daddy" loading="lazy"></div>
+                        <div class="game-name">BIG DADDY</div>
+                        <span class="hot-tag">🔥 HOT</span>
+                    </div>
+                    <div class="game-card-actions">
+                        <button class="action-btn" onclick="openGame('BIG DADDY',60)">1MIN</button>
+                        <button class="action-btn" onclick="openGame('BIG DADDY',30)">30SEC</button>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-card-header">
+                        <div class="game-logo"><img data-game="51 GAME" src="" alt="51 GAME" loading="lazy"></div>
+                        <div class="game-name">51 GAME</div>
+                    </div>
+                    <div class="game-card-actions">
+                        <button class="action-btn" onclick="openGame('TP PLAY',60)">1MIN</button>
+                        <button class="action-btn" onclick="openGame('TP PLAY',30)">30SEC</button>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-card-header">
+                        <div class="game-logo"><img data-game="TASHAN WIN" src="" alt="Tashan Win" loading="lazy"></div>
+                        <div class="game-name">TASHAN WIN</div>
+                    </div>
+                    <div class="game-card-actions">
+                        <button class="action-btn" onclick="openGame('WIN CASINO',60)">1MIN</button>
+                        <button class="action-btn" onclick="openGame('WIN CASINO',30)">30SEC</button>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-card-header">
+                        <div class="game-logo"><img data-game="OK WIN" src="" alt="OK Win" loading="lazy"></div>
+                        <div class="game-name">OK WIN</div>
+                    </div>
+                    <div class="game-card-actions">
+                        <button class="action-btn" onclick="openGame('GO WIN',60)">1MIN</button>
+                        <button class="action-btn" onclick="openGame('GO WIN',30)">30SEC</button>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-card-header">
+                        <div class="game-logo"><img data-game="66 LOTTERY" src="" alt="66 Lottery" loading="lazy"></div>
+                        <div class="game-name">66 LOTTERY</div>
+                        <span class="hot-tag">🔥 HOT</span>
+                    </div>
+                    <div class="game-card-actions">
+                        <button class="action-btn" onclick="openGame('66 LOTTERY',60)">1MIN</button>
+                        <button class="action-btn" onclick="openGame('66 LOTTERY',30)">30SEC</button>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-card-header">
+                        <div class="game-logo"><img data-game="RAJA GAME" src="" alt="Raja Game" loading="lazy"></div>
+                        <div class="game-name">RAJA GAME</div>
+                    </div>
+                    <div class="game-card-actions">
+                        <button class="action-btn" onclick="openGame('RAJA GAME',60)">1MIN</button>
+                        <button class="action-btn" onclick="openGame('RAJA GAME',30)">30SEC</button>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-card-header">
+                        <div class="game-logo"><img data-game="TP PLAY" src="" alt="TP PLAY" loading="lazy"></div>
+                        <div class="game-name">TP PLAY</div>
+                    </div>
+                    <div class="game-card-actions">
+                        <button class="action-btn" onclick="openGame('MANTRI MALL',60)">1MIN</button>
+                        <button class="action-btn" onclick="openGame('MANTRI MALL',30)">30SEC</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="dashboard-footer">
+                <div><span class="highlight">@AnishTrader1 TIGER PREDICTOR 4.0 BLUE</span></div>
+                <div>DEVELOPED BY PREDICTOR TEAM | ENCRYPTED & SECURE</div>
+                <div>ADMIN: <span class="highlight">@AnishTrader1</span></div>
+                <div class="small">SYS.VER. 4.0.0 // BLUE EDITION</div>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: TARGET (dynamic logo) -->
+        <div id="screen-target" class="screen">
+            <div class="back-header" onclick="showScreen('screen-dashboard')"><i class="fas fa-arrow-left"></i> BACK</div>
+            
+            <div class="target-logo-container">
+                <img id="target-game-logo" src="" alt="Game Logo" loading="lazy">
+            </div>
+            <div class="target-title">
+                TARGET: <span id="target-game-title">55 CLUB</span>
+            </div>
+            <p style="text-align:center; color:var(--text-secondary); font-size:13px;">Select operational mode</p>
+            
+            <div class="mode-buttons">
+                <button class="mode-btn" onclick="openPrediction('BIG / SMALL')">BIG/SMALL</button>
+                <button class="mode-btn" onclick="openPrediction('NUMBERS')">NUMBERS</button>
+            </div>
+
+            <div class="info-cards">
+                <div class="info-row">
+                    <span class="info-label">Cycle Time</span>
+                    <span class="info-value" id="info-cycle-time">1 MINUTE</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Prediction Limit</span>
+                    <span class="info-value">Unlimited</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Server Status</span>
+                    <span class="info-value">Active</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 5: PREDICTION -->
+        <div id="screen-prediction" class="screen">
+            <div class="back-header" onclick="showScreen('screen-target')"><i class="fas fa-arrow-left"></i> BACK</div>
+            
+            <div class="prediction-header" id="prediction-header">NUMBERS: 30S</div>
+            
+            <div class="info-box">
+                <div class="label">SERVER TIME REMAINING</div>
+                <div class="value large" id="timer-large">0:00:00</div>
+            </div>
+            
+            <div class="info-box">
+                <div class="label">ACTIVE PERIOD NUMBER</div>
+                <div class="value period" id="period-number">202602281000052118</div>
+            </div>
+
+            <div class="result-box" id="result-box">
+                <div class="label">SERVER RESULT</div>
+                <div id="result-text" class="result-text">READY</div>
+                <div id="result-subtext" class="result-subtext"></div>
+            </div>
+            
+            <div id="result-button-container">
+                <button id="get-result-btn" class="btn solid" onclick="fetchResult()">GET RESULT</button>
+            </div>
+            <div id="waiting-text" class="waiting-text" style="display: none;">WAIT FOR NEXT ROUND</div>
+        </div>
+
+        <!-- SCREEN 6: ADMIN PANEL (unchanged) -->
+        <div id="screen-admin" class="screen">
+            <div class="back-header" onclick="showScreen('screen-verify')"><i class="fas fa-arrow-left"></i> BACK</div>
+            <h2 style="font-family:var(--font-display); color:var(--neon-red); text-align:center; margin-bottom:10px;">💀 ADMIN PANEL 💀</h2>
+            <div class="admin-tabs">
+                <div class="admin-tab active" data-tab="dashboard">📊 DASH</div>
+                <div class="admin-tab" data-tab="keys">🔑 KEYS</div>
+                <div class="admin-tab" data-tab="logs">📜 LOGS</div>
+                <div class="admin-tab" data-tab="users">👥 USERS</div>
+                <div class="admin-tab" data-tab="settings">⚡ SET</div>
+                <div class="admin-tab" data-tab="broadcast">📢 BROADCAST</div>
+            </div>
+
+            <!-- DASHBOARD -->
+            <div class="admin-section active" id="admin-dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-value" id="stat-total">0</div><div class="stat-label">Total Keys</div></div>
+                    <div class="stat-card"><div class="stat-value" id="stat-active">0</div><div class="stat-label">Active Now</div></div>
+                    <div class="stat-card"><div class="stat-value" id="stat-used">0</div><div class="stat-label">Available</div></div>
+                    <div class="stat-card"><div class="stat-value" id="stat-expired">0</div><div class="stat-label">Expired</div></div>
+                </div>
+                <!-- Admin override result -->
+                <div class="broadcast-area">
+                    <h4 style="color:var(--neon-blue);">⚡ GLOBAL RESULT OVERRIDE</h4>
+                    <select id="admin-override-mode">
+                        <option value="">None (random)</option>
+                        <option value="BIG">Force BIG</option>
+                        <option value="SMALL">Force SMALL</option>
+                        <option value="0">Force 0</option>
+                        <option value="1">Force 1</option>
+                        <option value="2">Force 2</option>
+                        <option value="3">Force 3</option>
+                        <option value="4">Force 4</option>
+                        <option value="5">Force 5</option>
+                        <option value="6">Force 6</option>
+                        <option value="7">Force 7</option>
+                        <option value="8">Force 8</option>
+                        <option value="9">Force 9</option>
+                    </select>
+                    <button onclick="setAdminOverride()">APPLY OVERRIDE</button>
+                </div>
+            </div>
+
+            <!-- KEYS -->
+            <div class="admin-section" id="admin-keys">
+                <div class="key-filters">
+                    <select id="key-type-filter"><option value="all">All Types</option><option value="Trial">Trial</option><option value="Premium">Premium</option></select>
+                    <select id="key-status-filter"><option value="all">All Status</option><option value="available">Available</option><option value="expired">Expired</option></select>
+                    <input type="text" id="key-search" placeholder="🔍 Search">
+                </div>
+                <div class="key-list" id="admin-key-list"></div>
+                <div class="generate-key-area">
+                    <select id="key-type-gen"><option value="Trial">Trial</option><option value="Premium">Premium</option></select>
+                    <input type="number" id="key-validity-hours" min="1" value="24" placeholder="Hours">
+                    <button onclick="generateNewKey()">🔑 GENERATE</button>
+                    <button class="reset-keys" onclick="resetAllKeys()">🗑️ RESET</button>
+                </div>
+                <div class="export-import">
+                    <button onclick="exportKeys()">📤 EXPORT</button>
+                    <button onclick="document.getElementById('importFile').click()">📥 IMPORT</button>
+                    <input type="file" id="importFile" style="display:none" accept=".json" onchange="importKeys(event)">
+                </div>
+            </div>
+
+            <!-- LOGS -->
+            <div class="admin-section" id="admin-logs">
+                <h3 style="font-family:var(--font-display); color:var(--neon-blue);">Recent Activity</h3>
+                <div id="log-list" style="max-height:300px; overflow-y:auto;"></div>
+                <button class="btn dark" style="margin-top:10px;" onclick="clearLogs()">CLEAR LOGS</button>
+            </div>
+
+            <!-- USERS -->
+            <div class="admin-section" id="admin-users">
+                <h3 style="font-family:var(--font-display); color:var(--neon-blue);">Active Keys</h3>
+                <div id="active-users-list"></div>
+            </div>
+
+            <!-- SETTINGS -->
+            <div class="admin-section" id="admin-settings">
+                <h3 style="font-family:var(--font-display); color:var(--neon-blue);">⚙️ PERIOD SETTINGS</h3>
+                <div class="period-setting-item">
+                    <label>30s Period (manual override):</label>
+                    <div class="period-input-group">
+                        <input type="text" id="period-30s-input" placeholder="e.g., 20260223100051136">
+                        <button onclick="updatePeriod30s()">SET</button>
+                    </div>
+                </div>
+                <div class="period-setting-item">
+                    <label>1min Period (manual override):</label>
+                    <div class="period-input-group">
+                        <input type="text" id="period-1min-input" placeholder="e.g., 20260223100010692">
+                        <button onclick="updatePeriod1min()">SET</button>
+                    </div>
+                </div>
+                <button class="reset-btn" onclick="resetPeriods()">RESET TO REAL-TIME</button>
+            </div>
+
+            <!-- BROADCAST -->
+            <div class="admin-section" id="admin-broadcast">
+                <div class="broadcast-area">
+                    <h3 style="color:var(--neon-blue);">📢 SEND BROADCAST</h3>
+                    <textarea id="broadcast-message" rows="3" placeholder="Type your message..."></textarea>
+                    <button onclick="sendBroadcast()">SEND TO ALL USERS</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 7: LOGOUT -->
+        <div id="screen-logout" class="screen">
+            <div class="logout-screen">
+                <div class="logout-title">TIGER PREDICTOR</div>
+                <div class="logout-subtitle">4.0 BLUE</div>
+                <div class="logout-tiger-stripe"></div>
+                <div class="logout-message">
+                    <i class="fas fa-spinner fa-pulse"></i> LOGGING OUT<br>
+                    Securely clearing your session...
+                </div>
+                <div class="logout-tiger-stripe"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast"></div>
+
+    <!-- ACCESS DENIED MODAL -->
+    <div class="dialog-overlay" id="accessDeniedModal">
+        <div class="dialog-box">
+            <h3>⛔ ACCESS DENIED</h3>
+            <p id="denied-message">Please enter a valid access key</p>
+            <div class="dialog-actions">
+                <button class="dialog-btn retry" onclick="closeDeniedModal()">RETRY</button>
+                <button class="dialog-btn support" onclick="window.open('https://t.me/AnishTrader1', '_blank')">CONTACT SUPPORT</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ===== GLOBAL VARIABLES =====
+    let currentGame = '';
+    let currentDuration = 60;
+    let currentMode = '';
+    let isFetching = false;
+    let sessionInterval = null;
+    let rafId = null;
+    let lastResultPeriod = null;
+    let adminOverride = null;
+
+    // DOM elements
+    const timerEl = document.getElementById('timer-large');
+    const periodEl = document.getElementById('period-number');
+    const resultTextEl = document.getElementById('result-text');
+    const resultSubtextEl = document.getElementById('result-subtext');
+    const resultButtonContainer = document.getElementById('result-button-container');
+    const waitingTextEl = document.getElementById('waiting-text');
+    const getResultBtn = document.getElementById('get-result-btn');
+    const toastEl = document.getElementById('toast');
+
+    // ===== ADMIN MASTER & PERMANENT KEYS =====
+    const ADMIN_MASTER_KEY = "KCX774374397";
+    const PERMANENT_KEY = "TIGER-2026-PERM";
+
+    // ===== STORAGE KEYS =====
+    const STORAGE_KEYS = 'tiger_access_keys';
+    const STORAGE_ACTIVE_KEY = 'tiger_active_key';
+    const STORAGE_LOGIN_TIME = 'tiger_login_time';
+    const STORAGE_LOGS = 'tiger_logs';
+    const SESSION_DURATION = 30 * 60;
+
+    // ===== GAME LOGOS MAPPING =====
+    // Replace the filenames with the actual paths/URLs of your logos
+    const gameLogos = {
+        "55 CLUB": "imagesdd.png",
+        "TIRNGA": "images (1).jpg",
+        "JALWA GAME": "imagesssssssss.jpg",
+        "91 CLUB": "91-club.jfif_.jpg",
+        "82 LOTTERY": "12276e384cbef608b202dd56335aedef.jpg",
+        "BIG DADDY": "Screenshot_220-1200x900.png",
+        "51 GAME": "56557ac7b64f397687e07dbbdc013e7b_icon.png",
+        "TASHAN WIN": "imagesrrrrrrrrrrrrrrrrrrrrrrr.jpg",
+        "OK WIN": "59f14f28a14235b0193c628e56a85159.jpg",
+        "66 LOTTERY": "logo-192x192.png",
+        "RAJA GAME": "imagesgffffhdfg.jpg",
+        "TP PLAY": "imagesiiiiiiiiiiiiiiigvjdf.jpg"
+    };
+
+    // ===== SET LOGOS ON PAGE LOAD =====
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set game card logos
+        document.querySelectorAll('.game-logo img[data-game]').forEach(img => {
+            const gameName = img.getAttribute('data-game');
+            if (gameLogos[gameName]) {
+                img.src = gameLogos[gameName];
+            }
+        });
+        // Admin tabs setup
+        document.querySelectorAll('.admin-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+                document.getElementById('admin-' + this.dataset.tab).classList.add('active');
+            });
+        });
+    });
+
+    // ===== TOAST FUNCTION =====
+    function showToast(msg, isSuccess = true) {
+        toastEl.style.display = 'block';
+        toastEl.style.borderColor = isSuccess ? 'var(--neon-blue)' : 'var(--neon-red)';
+        toastEl.style.boxShadow = isSuccess ? '0 0 30px var(--neon-blue)' : '0 0 30px var(--neon-red)';
+        toastEl.innerText = msg;
+        setTimeout(() => { toastEl.style.display = 'none'; }, 3000);
+    }
+
+    // ===== LOGGING =====
+    function addLog(action, details, success) {
+        const logs = JSON.parse(localStorage.getItem(STORAGE_LOGS)) || [];
+        logs.unshift({ timestamp: new Date().toLocaleString(), action, details, success });
+        if (logs.length > 100) logs.pop();
+        localStorage.setItem(STORAGE_LOGS, JSON.stringify(logs));
+    }
+
+    function getLogs() { return JSON.parse(localStorage.getItem(STORAGE_LOGS)) || []; }
+    function clearLogs() { if (confirm('Clear all logs?')) { localStorage.removeItem(STORAGE_LOGS); renderAdminPanel(); } }
+
+    // ===== KEY MANAGEMENT =====
+    function loadKeys() {
+        const keysJson = localStorage.getItem(STORAGE_KEYS);
+        if (keysJson) {
+            try { return JSON.parse(keysJson); } catch (e) { return []; }
+        }
+        const now = Date.now();
+        const permanentExpiry = now + 1000 * 365 * 24 * 60 * 60 * 1000;
+        return [
+            { key: "1234-5678-9012-3456", expiry: now + 24*60*60*1000, type: 'Premium', banned: false },
+            { key: "ABCD-EFGH-IJKL-MNOP", expiry: now + 24*60*60*1000, type: 'Premium', banned: false },
+            { key: "WXYZ-9876-5432-10", expiry: now + 24*60*60*1000, type: 'Trial', banned: false },
+            { key: PERMANENT_KEY, expiry: permanentExpiry, type: 'Permanent', banned: false }
+        ];
+    }
+    function saveKeys(keys) { localStorage.setItem(STORAGE_KEYS, JSON.stringify(keys)); }
+
+    function generateNewKey() {
+        const keys = loadKeys();
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        let newKey = '';
+        for (let i = 0; i < 4; i++) {
+            for (let j = 0; j < 4; j++) newKey += chars[Math.floor(Math.random() * chars.length)];
+            if (i < 3) newKey += '-';
+        }
+        const type = document.getElementById('key-type-gen')?.value || 'Premium';
+        const validityHours = parseInt(document.getElementById('key-validity-hours')?.value, 10) || 24;
+        const expiry = Date.now() + validityHours * 60 * 60 * 1000;
+        keys.push({ key: newKey, expiry, type, banned: false });
+        saveKeys(keys);
+        renderAdminPanel();
+        addLog('KEY_GEN', `Generated ${type} key: ${newKey} (${validityHours}h)`, true);
+        showToast(`✅ New ${type} key generated`);
+    }
+
+    function deleteKey(index) {
+        const keys = loadKeys();
+        if (keys[index] && keys[index].key === PERMANENT_KEY) { alert('❌ Permanent key cannot be deleted.'); return; }
+        if (index >= 0 && index < keys.length) {
+            const deleted = keys[index].key;
+            keys.splice(index, 1);
+            saveKeys(keys);
+            renderAdminPanel();
+            addLog('KEY_DELETE', `Deleted key: ${deleted}`, true);
+            showToast('Key deleted');
+        }
+    }
+
+    function copyKey(key) { navigator.clipboard.writeText(key).then(() => showToast('✅ Copied!')); }
+    function resetAllKeys() { /* keep permanent key */ }
+    function exportKeys() { /* ... */ }
+    function importKeys(event) { /* ... */ }
+
+    // ===== SESSION =====
+    function logout() {
+        localStorage.removeItem(STORAGE_ACTIVE_KEY);
+        localStorage.removeItem(STORAGE_LOGIN_TIME);
+        if (sessionInterval) clearInterval(sessionInterval);
+        stopPeriodUpdates();
+        showScreen('screen-logout');
+        setTimeout(() => showScreen('screen-home'), 2000);
+    }
+
+    // ===== REAL‑TIME PERIOD =====
+    function getPeriodAndRemaining(duration) {
+        const now = new Date();
+        const date = now.toISOString().slice(0, 10).replace(/-/g, '');
+        const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 5, 30, 0);
+        let secondsSinceStart = Math.floor((now - start) / 1000);
+        if (secondsSinceStart < 0) secondsSinceStart = 0;
+        let interval, constant;
+        if (duration === 30) { interval = 30; constant = "100005"; }
+        else { interval = 60; constant = "100006"; }
+        const periodIndex = Math.floor(secondsSinceStart / interval) + 1;
+        const remainingSec = interval - (secondsSinceStart % interval);
+        const periodStr = date + constant + String(periodIndex).padStart(4, '0');
+        return { period: periodStr, remainingSec };
+    }
+
+    let lastTimerText = '', lastPeriod = '';
+    function updatePredictionScreen() {
+        if (!document.getElementById('screen-prediction').classList.contains('active')) return;
+        if (!currentDuration) return;
+        const { period, remainingSec } = getPeriodAndRemaining(currentDuration);
+        const hrs = Math.floor(remainingSec / 3600);
+        const mins = Math.floor((remainingSec % 3600) / 60);
+        const secs = remainingSec % 60;
+        const timeStr = `${hrs}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        if (timeStr !== lastTimerText) { timerEl.innerText = timeStr; lastTimerText = timeStr; }
+        if (period !== lastPeriod) { periodEl.innerText = period; lastPeriod = period; }
+        if (lastResultPeriod && lastResultPeriod !== period) { resetResultUI(); lastResultPeriod = null; }
+        rafId = requestAnimationFrame(updatePredictionScreen);
+    }
+    function startPeriodUpdates() { if (rafId) cancelAnimationFrame(rafId); lastTimerText = ''; lastPeriod = ''; updatePredictionScreen(); }
+    function stopPeriodUpdates() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
+
+    // ===== ADMIN OVERRIDE =====
+    function setAdminOverride() {
+        const select = document.getElementById('admin-override-mode');
+        adminOverride = select.value || null;
+        showToast(`Global override set to: ${adminOverride || 'NONE'}`, true);
+        addLog('ADMIN_OVERRIDE', `Set to ${adminOverride || 'none'}`, true);
+    }
+
+    // ===== FETCH RESULT =====
+    function fetchResult() {
+        if (isFetching) return;
+        isFetching = true;
+        const btn = getResultBtn;
+        btn.innerHTML = 'PROCESSING...';
+        btn.style.pointerEvents = 'none';
+
+        const rollInterval = setInterval(() => {
+            if (currentMode === 'BIG / SMALL') {
+                resultTextEl.innerText = Math.random() > 0.5 ? 'BIG' : 'SMALL';
+            } else {
+                resultTextEl.innerText = Math.floor(Math.random()*10);
+            }
+        }, 100);
+
+        setTimeout(() => {
+            clearInterval(rollInterval);
+            const currentPeriod = periodEl.innerText;
+            let finalResult;
+
+            if (adminOverride) {
+                finalResult = adminOverride;
+            } else {
+                if (currentMode === 'BIG / SMALL') {
+                    finalResult = Math.random() > 0.5 ? 'BIG' : 'SMALL';
+                } else {
+                    finalResult = Math.floor(Math.random()*10).toString();
+                }
+            }
+
+            resultTextEl.innerText = finalResult;
+            resultTextEl.style.color = finalResult === 'BIG' ? 'var(--neon-red)' : (finalResult === 'SMALL' ? '#00ff00' : '#fff');
+            resultSubtextEl.innerText = 'PREDICTION READY';
+            resultButtonContainer.style.display = 'none';
+            waitingTextEl.style.display = 'block';
+            lastResultPeriod = currentPeriod;
+
+            isFetching = false;
+        }, 1500);
+    }
+
+    function resetResultUI() {
+        isFetching = false;
+        resultTextEl.innerText = 'READY';
+        resultTextEl.style.color = '#fff';
+        resultSubtextEl.innerText = '';
+        resultButtonContainer.style.display = 'block';
+        waitingTextEl.style.display = 'none';
+        getResultBtn.innerHTML = 'GET RESULT';
+        getResultBtn.style.pointerEvents = 'auto';
+        getResultBtn.style.opacity = '1';
+    }
+
+    // ===== NAVIGATION =====
+    function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        if (id === 'screen-prediction') {
+            startPeriodUpdates();
+        } else {
+            stopPeriodUpdates();
+        }
+        if (id === 'screen-admin') renderAdminPanel();
+        if (id === 'screen-dashboard') {
+            const activeKey = localStorage.getItem(STORAGE_ACTIVE_KEY);
+            document.getElementById('user-name').innerText = activeKey ? activeKey.substring(0, 8) + '...' : 'Anish';
+            if (localStorage.getItem(STORAGE_LOGIN_TIME)) startSessionTimer();
+        }
+        // If target screen, update logo
+        if (id === 'screen-target' && currentGame) {
+            const targetImg = document.getElementById('target-game-logo');
+            if (gameLogos[currentGame]) {
+                targetImg.src = gameLogos[currentGame];
+            } else {
+                targetImg.src = ''; // fallback empty
+            }
+        }
+    }
+
+    function showDeniedModal(message) { document.getElementById('denied-message').innerText = message; document.getElementById('accessDeniedModal').classList.add('active'); }
+    function closeDeniedModal() { document.getElementById('accessDeniedModal').classList.remove('active'); }
+
+    // ===== KEY VALIDATION =====
+    function validateKey() {
+        const input = document.getElementById('auth-key');
+        const btn = document.getElementById('validate-btn');
+        const val = input.value.trim();
+        if (val === ADMIN_MASTER_KEY) {
+            btn.innerHTML = "ADMIN ACCESS";
+            addLog('ADMIN_LOGIN', 'Admin master key used', true);
+            setTimeout(() => { btn.innerHTML = "VALIDATE KEY"; input.value = ""; showScreen('screen-admin'); }, 800);
+            return;
+        }
+        if (val === PERMANENT_KEY) {
+            localStorage.setItem(STORAGE_ACTIVE_KEY, val);
+            localStorage.setItem(STORAGE_LOGIN_TIME, Date.now().toString());
+            btn.innerHTML = "✓ PERMANENT ACCESS";
+            addLog('LOGIN_SUCCESS', 'Permanent key used', true);
+            setTimeout(() => { btn.innerHTML = "VALIDATE KEY"; input.value = ""; showScreen('screen-dashboard'); }, 800);
+            return;
+        }
+        if (localStorage.getItem(STORAGE_ACTIVE_KEY)) {
+            btn.innerHTML = "✓ WELCOME BACK";
+            addLog('AUTO_LOGIN', 'Already logged in', true);
+            setTimeout(() => { btn.innerHTML = "VALIDATE KEY"; input.value = ""; showScreen('screen-dashboard'); }, 800);
+            return;
+        }
+        const keys = loadKeys();
+        const idx = keys.findIndex(k => k.key === val);
+        if (idx !== -1) {
+            const k = keys[idx];
+            const now = Date.now();
+            if (k.banned) { showDeniedModal('This key has been banned.'); addLog('LOGIN_FAIL', 'Banned key', false); return; }
+            if (k.expiry < now) { showDeniedModal('This key has expired.'); addLog('LOGIN_FAIL', 'Expired key', false); return; }
+            localStorage.setItem(STORAGE_ACTIVE_KEY, val);
+            localStorage.setItem(STORAGE_LOGIN_TIME, Date.now().toString());
+            btn.innerHTML = "✓ ACCESS GRANTED";
+            addLog('LOGIN_SUCCESS', `Login with key ${val} (${k.type})`, true);
+            setTimeout(() => { btn.innerHTML = "VALIDATE KEY"; input.value = ""; showScreen('screen-dashboard'); }, 800);
+        } else {
+            showDeniedModal('Invalid key. Please try again.');
+            addLog('LOGIN_FAIL', 'Invalid key', false);
+        }
+    }
+
+    // ===== ADMIN PANEL RENDER =====
+    function renderAdminPanel() {
+        const keys = loadKeys();
+        const now = Date.now();
+        const available = keys.filter(k => k.expiry > now && !k.banned).length;
+        const expired = keys.filter(k => k.expiry <= now || k.banned).length;
+        document.getElementById('stat-total').innerText = keys.length;
+        document.getElementById('stat-used').innerText = available;
+        document.getElementById('stat-expired').innerText = expired;
+        let activeCount = 0;
+        for (let i = 0; i < localStorage.length; i++) {
+            if (localStorage.key(i).startsWith('tiger_stats_')) activeCount++;
+        }
+        document.getElementById('stat-active').innerText = activeCount;
+
+        // Key list (simplified)
+        const filterType = document.getElementById('key-type-filter')?.value || 'all';
+        const filterStatus = document.getElementById('key-status-filter')?.value || 'all';
+        const search = document.getElementById('key-search')?.value.toLowerCase() || '';
+        let filtered = keys.filter(k => {
+            if (filterType !== 'all' && k.type !== filterType) return false;
+            const expired = k.expiry < now;
+            const status = k.banned ? 'banned' : (expired ? 'expired' : 'available');
+            if (filterStatus !== 'all') {
+                if (filterStatus === 'available' && status !== 'available') return false;
+                if (filterStatus === 'expired' && status !== 'expired' && status !== 'banned') return false;
+            }
+            if (search && !k.key.toLowerCase().includes(search)) return false;
+            return true;
+        });
+        const listDiv = document.getElementById('admin-key-list');
+        let html = '';
+        filtered.forEach((k, i) => {
+            const originalIdx = keys.findIndex(x => x.key === k.key);
+            const expired = k.expiry < now;
+            const banned = k.banned;
+            let statusText = banned ? 'BANNED' : (expired ? 'EXPIRED' : 'AVAILABLE');
+            let statusClass = banned ? 'expired' : (expired ? 'expired' : 'available');
+            const rem = k.expiry - now;
+            const expiryText = banned ? 'Banned' : (expired ? 'Expired' : `${Math.floor(rem/(60*60*1000))}h ${Math.floor((rem%(60*60*1000))/(60*1000))}m`);
+            const deleteBtn = k.key === PERMANENT_KEY ? 
+                '<div class="key-action-btn" style="opacity:0.3; pointer-events:none;"><i class="fas fa-trash"></i></div>' : 
+                `<div class="key-action-btn" onclick="deleteKey(${originalIdx})"><i class="fas fa-trash"></i></div>`;
+            html += `
+                <div class="key-item">
+                    <div class="key-info"><span class="key-value">${k.key} (${k.type})</span><div class="key-expiry ${expired||banned?'expired':''}">${expiryText}</div></div>
+                    <div><span class="key-status ${statusClass}">${statusText}</span></div>
+                    <div class="key-actions">
+                        <div class="key-action-btn copy" onclick="copyKey('${k.key}')"><i class="fas fa-copy"></i></div>
+                        ${deleteBtn}
+                    </div>
+                </div>`;
+        });
+        listDiv.innerHTML = html;
+
+        const logs = getLogs();
+        const logDiv = document.getElementById('log-list');
+        if (logDiv) {
+            logDiv.innerHTML = logs.slice(0, 50).map(l => `
+                <div class="log-item" style="border-left:4px solid ${l.success ? 'var(--neon-blue)' : 'var(--neon-red)'};">
+                    <span>🕒</span> ${l.timestamp}<br>
+                    <span>📌</span> ${l.action} – ${l.details}
+                </div>
+            `).join('') || '<p>No logs</p>';
+        }
+
+        const usersDiv = document.getElementById('active-users-list');
+        if (usersDiv) {
+            let html = '';
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('tiger_stats_')) {
+                    const shortKey = key.replace('tiger_stats_', '').substring(0, 8) + '...';
+                    html += `<div class="user-item"><span>🔑</span> ${shortKey}</div>`;
+                }
+            }
+            usersDiv.innerHTML = html || '<p>No active users</p>';
+        }
+    }
+
+    // ===== BROADCAST =====
+    function sendBroadcast() {
+        const msg = document.getElementById('broadcast-message').value.trim();
+        if (!msg) return;
+        showToast('📢 Broadcast sent (simulated)', true);
+        addLog('BROADCAST', `Message: ${msg}`, true);
+        document.getElementById('broadcast-message').value = '';
+    }
+
+    // ===== GAME FUNCTIONS =====
+    function openGame(name, sec) { 
+        currentGame = name; 
+        currentDuration = sec; 
+        document.getElementById('info-cycle-time').innerText = sec===60?'1 MINUTE':'30 SECONDS'; 
+        document.getElementById('target-game-title').innerText = name;
+        // Set target logo
+        const targetImg = document.getElementById('target-game-logo');
+        if (gameLogos[name]) {
+            targetImg.src = gameLogos[name];
+        } else {
+            targetImg.src = '';
+        }
+        showScreen('screen-target'); 
+    }
+
+    function openPrediction(mode) {
+        currentMode = mode;
+        const timeText = currentDuration === 60 ? '1M' : '30S';
+        document.getElementById('prediction-header').innerHTML = mode === 'NUMBERS' ? `NUMBERS: ${timeText}` : `BIG/SMALL: ${timeText}`;
+        resetResultUI();
+        lastResultPeriod = null;
+        showScreen('screen-prediction');
+    }
+
+    // Dummy period functions
+    function updatePeriod30s() { alert("Manual period update disabled."); }
+    function updatePeriod1min() { alert("Manual period update disabled."); }
+    function resetPeriods() { alert("Periods are always real‑time."); }
+
+    // Expose globals
+    window.showScreen = showScreen;
+    window.validateKey = validateKey;
+    window.openGame = openGame;
+    window.openPrediction = openPrediction;
+    window.fetchResult = fetchResult;
+    window.logout = logout;
+    window.generateNewKey = generateNewKey;
+    window.deleteKey = deleteKey;
+    window.copyKey = copyKey;
+    window.resetAllKeys = resetAllKeys;
+    window.updatePeriod30s = updatePeriod30s;
+    window.updatePeriod1min = updatePeriod1min;
+    window.resetPeriods = resetPeriods;
+    window.closeDeniedModal = closeDeniedModal;
+    window.exportKeys = exportKeys;
+    window.importKeys = importKeys;
+    window.clearLogs = clearLogs;
+    window.setAdminOverride = setAdminOverride;
+    window.sendBroadcast = sendBroadcast;
+</script>
+</body>
+</html>
